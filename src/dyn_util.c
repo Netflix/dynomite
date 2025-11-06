@@ -42,6 +42,9 @@
 #include <execinfo.h>
 #endif
 
+struct c2inqStruct C2G_InQ;
+struct c2outqStruct C2G_OutQ;
+
 int dn_set_blocking(int sd) {
   int flags;
 

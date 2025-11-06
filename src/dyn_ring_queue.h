@@ -16,17 +16,21 @@ struct gossip_node;
 typedef rstatus_t (*callback_t)(void *msg);
 typedef void (*data_func_t)(void *);
 
-volatile struct {
+volatile struct c2inqStruct{
   long m_getIdx;
   long m_putIdx;
   void *m_entry[C2G_InQ_SIZE];
-} C2G_InQ;
+};
 
-volatile struct {
+extern struct c2inqStruct C2G_InQ;
+
+volatile struct c2outqStruct{
   long m_getIdx;
   long m_putIdx;
   void *m_entry[C2G_OutQ_SIZE];
-} C2G_OutQ;
+};
+
+extern struct c2outqStruct C2G_OutQ;
 
 struct ring_msg {
   callback_t cb;
